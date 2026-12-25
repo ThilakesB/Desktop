@@ -42,3 +42,11 @@
   .cdp-root[class][data-compact="on"] .cdp-dock { gap:0; }
   .cdp-root[class][data-compact="on"] .cdp-dock-btn { width:min(26px,calc((100vw - 32px)/12)); }
 }
+
+/* Preserve the accessible title and the position of its decorative bow. */
+.cdp-root .cdp-hello .cdp-eyebrow,
+.cdp-root .cdp-hello .cdp-headline {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  forced-color-adjust: none;
+}
