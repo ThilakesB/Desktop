@@ -1,17 +1,2 @@
-{
-  "name": "coquette-desktop-portfolio",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "node node_modules/vite/bin/vite.js",
-    "build": "node node_modules/vite/bin/vite.js build --base=./ && node offline.mjs",
-    "preview": "node node_modules/vite/bin/vite.js preview"
-  },
-  "dependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "vite": "8.3.8"
-  }
-}
+{"name":"coquette-desktop-portfolio","private":true,"type":"module","scripts":{"dev":"node node_modules/vite/bin/vite.js","build":"node node_modules/vite/bin/vite.js build --base=./","preview":"node node_modules/vite/bin/vite.js preview"},"dependencies":{"react":"19.3.1","react-dom":"19.3.1"},"devDependencies":{"vite":"8.3.8"}}
+
