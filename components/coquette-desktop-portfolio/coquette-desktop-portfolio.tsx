@@ -1608,7 +1608,7 @@ export default function CoquetteDesktopPortfolio({
     blush: "radial-gradient(120% 90% at 50% 45%, var(--cdp-desk) 40%, color-mix(in oklab, var(--cdp-accent) 38%, var(--cdp-desk)))",
     gingham:
       "repeating-linear-gradient(0deg, color-mix(in oklab, var(--cdp-accent) 18%, transparent) 0 22px, transparent 22px 44px), repeating-linear-gradient(90deg, color-mix(in oklab, var(--cdp-accent) 18%, transparent) 0 22px, transparent 22px 44px), var(--cdp-desk)",
-    dots: "radial-gradient(color-mix(in oklab, var(--cdp-accent) 55%, transparent) 1.4px, transparent 1.6px) 0 0 / 22px 22px, var(--cdp-desk)",
+    dots: "var(--portfolio-wallpaper, radial-gradient(color-mix(in oklab, var(--cdp-accent) 55%, transparent) 1.4px, transparent 1.6px) 0 0 / 22px 22px, var(--cdp-desk))",
   }
 
   return (

@@ -1,0 +1,32 @@
+/* V1 appearance only. Keep the desktop icons and layout unchanged. */
+.cdp-root[class] {
+  --halftone: url("./halftone.png");
+  --portfolio-wallpaper: radial-gradient(ellipse 35% 22% at 50% 50%, #ffffffb8, transparent), var(--halftone) center / cover no-repeat #47bdfc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.cdp-root[data-compact="on"] {
+  --portfolio-wallpaper: radial-gradient(ellipse 60% 18% at 50% 62%, #ffffffbf, transparent), var(--halftone) center / cover no-repeat #47bdfc;
+}
+.cdp-root .cdp-headline,
+.cdp-root .cdp-detail-info h3,
+.cdp-root .cdp-music-info b,
+.cdp-root .cdp-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  color: #0018cf;
+}
+.cdp-root .cdp-eyebrow {
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: 700;
+  color: #101052;
+}
+.cdp-root .cdp-icon .cdp-icon-label {
+  background-color: #fff;
+  color: #0018cf;
+  font-weight: 700;
+}
+.cdp-root .cdp-icon:is(.is-sel, :focus-visible) .cdp-icon-label {
+  background-color: #fff500;
+  color: #0018cf;
+}
