@@ -38,7 +38,7 @@
 .cdp-root .cdp-dock-btn:focus-visible, .cdp-root button:focus-visible, .cdp-root a:focus-visible {
   outline:2px solid #0018cf;
 }
-@media (max-width:360px) {
-  .cdp-root[data-compact="on"] .cdp-dock { gap:0; }
-  .cdp-root[data-compact="on"] .cdp-dock-btn { width:min(26px,calc((100vw - 32px)/12)); }
+@media (max-width:368px) {
+  .cdp-root[class][data-compact="on"] .cdp-dock { gap:0; }
+  .cdp-root[class][data-compact="on"] .cdp-dock-btn { width:min(26px,calc((100vw - 32px)/12)); }
 }
