@@ -1,6 +1,6 @@
 /* V1 appearance only. Keep the desktop icons and layout unchanged. */
 .cdp-root[class] {
-  --halftone: url("./halftone.png");
+  --halftone: url("./desktop.webp");
   --portfolio-wallpaper: radial-gradient(ellipse 35% 22% at 50% 50%, #ffffffb8, transparent), var(--halftone) center / cover no-repeat #47bdfc;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -19,7 +19,7 @@
 .cdp-root .cdp-eyebrow {
   font-family: Consolas, "Courier New", monospace;
   font-weight: 700;
-  color: #101052;
+  color: #050e26;
 }
 .cdp-root .cdp-icon .cdp-icon-label {
   background-color: #fff;
@@ -27,6 +27,18 @@
   font-weight: 700;
 }
 .cdp-root .cdp-icon:is(.is-sel, :focus-visible) .cdp-icon-label {
-  background-color: #fff500;
+  background-color: #c5e5ff;
   color: #0018cf;
+}
+@media (max-width: 767px) {
+  .cdp-root[class] { --halftone: url("./mobile.webp"); }
+}
+.cdp-root[class] { --cdp-mute:#505766; }
+.cdp-root .cdp-dock { background-color:#fffffff2; }
+.cdp-root .cdp-dock-btn:focus-visible, .cdp-root button:focus-visible, .cdp-root a:focus-visible {
+  outline:2px solid #0018cf;
+}
+@media (max-width:360px) {
+  .cdp-root[data-compact="on"] .cdp-dock { gap:0; }
+  .cdp-root[data-compact="on"] .cdp-dock-btn { width:min(26px,calc((100vw - 32px)/12)); }
 }

@@ -63,7 +63,7 @@ export type CoquetteDesktopPortfolioProps = {
   skills?: string[]
   faq?: DesktopFaq[]
   song?: { title: string; artist: string }
-  /** Soft pink used for bows, folders and highlights. */
+  /** Soft blue used for bows, folders and highlights. */
   accent?: string
   /** Deep maroon used for selection, buttons and dock apps. */
   deep?: string
@@ -290,7 +290,7 @@ const DEFAULT_FAQ: DesktopFaq[] = [
   { q: "What's your favourite project?", a: "Bow & Co. — a tiny shop with a very big bundle builder. It's in the ecommerce folder." },
 ]
 
-const TAG_COLORS = ["#ff5f57", "#f6a23c", "#f2c94c", "#34c759", "#3b82f6", "#a855f7"]
+const TAG_COLORS = ["#0018cf", "#2466df", "#75baff", "#101828", "#3b82f6", "#002679"]
 
 /* ------------------------------------------------------------------ icons */
 
@@ -312,7 +312,7 @@ function Bow({ x, y, s = 1, r = 0, fill, stroke }: { x: number; y: number; s?: n
 function FolderIcon({ style, uid, size = 64 }: { style: FolderStyle; uid: string; size?: number }) {
   const pink = "var(--cdp-accent)"
   const dark = style === "noir" || style === "ribbon" || style === "bows"
-  const back = dark ? "#232326" : "color-mix(in oklab, var(--cdp-accent) 88%, #b0305e)"
+  const back = dark ? "#232326" : "color-mix(in oklab, var(--cdp-accent) 88%, #0031ba)"
   const front = dark ? "#303034" : pink
   return (
     <svg viewBox="0 0 64 52" width={size} height={size * 0.8125} className="cdp-svg" aria-hidden="true">
@@ -329,16 +329,16 @@ function FolderIcon({ style, uid, size = 64 }: { style: FolderStyle; uid: string
       {style === "noir" && <Bow x={13} y={9} s={0.5} r={-10} fill="#ededf0" stroke="#8a8a90" />}
       {style === "ribbon" && (
         <>
-          <Bow x={32} y={16} s={0.44} fill={pink} stroke="#8d3a5a" />
-          <Bow x={12} y={23} s={0.36} r={-14} fill={pink} stroke="#8d3a5a" />
-          <Bow x={52} y={23} s={0.36} r={14} fill={pink} stroke="#8d3a5a" />
+          <Bow x={32} y={16} s={0.44} fill={pink} stroke="#002683" />
+          <Bow x={12} y={23} s={0.36} r={-14} fill={pink} stroke="#002683" />
+          <Bow x={52} y={23} s={0.36} r={14} fill={pink} stroke="#002683" />
         </>
       )}
       {style === "bows" && (
         <>
-          <Bow x={14} y={17} s={0.42} r={-8} fill={pink} stroke="#8d3a5a" />
-          <Bow x={32} y={16} s={0.42} fill={pink} stroke="#8d3a5a" />
-          <Bow x={50} y={17} s={0.42} r={8} fill={pink} stroke="#8d3a5a" />
+          <Bow x={14} y={17} s={0.42} r={-8} fill={pink} stroke="#002683" />
+          <Bow x={32} y={16} s={0.42} fill={pink} stroke="#002683" />
+          <Bow x={50} y={17} s={0.42} r={8} fill={pink} stroke="#002683" />
         </>
       )}
     </svg>
@@ -383,11 +383,11 @@ function DockIcon({ app, uid, now }: { app: string; uid: string; now: Date }) {
     case "finder":
       body = (
         <>
-          <rect x="1" y="1" width="46" height="46" rx="11" fill="#8e6f7c" />
-          <path d="M24 1h12a11 11 0 0 1 11 11v24a11 11 0 0 1-11 11H24Z" fill="#c9a6b5" />
-          <path d="M22 1c-3 9-4 17-1 25h3c-1 7 0 14 2 21" fill="none" stroke="#3a2630" strokeWidth="1.8" />
-          <path d="M14 15v6M33 15v6" stroke="#3a2630" strokeWidth="2.6" strokeLinecap="round" />
-          <path d="M12 32c7 5 17 5 24 0" fill="none" stroke="#3a2630" strokeWidth="2" strokeLinecap="round" />
+          <rect x="1" y="1" width="46" height="46" rx="11" fill="#44547b" />
+          <path d="M24 1h12a11 11 0 0 1 11 11v24a11 11 0 0 1-11 11H24Z" fill="#91baff" />
+          <path d="M22 1c-3 9-4 17-1 25h3c-1 7 0 14 2 21" fill="none" stroke="#081630" strokeWidth="1.8" />
+          <path d="M14 15v6M33 15v6" stroke="#081630" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M12 32c7 5 17 5 24 0" fill="none" stroke="#081630" strokeWidth="2" strokeLinecap="round" />
         </>
       )
       break
@@ -402,7 +402,7 @@ function DockIcon({ app, uid, now }: { app: string; uid: string; now: Date }) {
     case "about":
       body = (
         <>
-          {tile("color-mix(in oklab, " + pink + " 70%, #9b6b80)")}
+          {tile("color-mix(in oklab, " + pink + " 70%, #1452ce)")}
           <text x="24" y="33" textAnchor="middle" fontSize="25" fontWeight="700" fill="#fff" fontFamily="Georgia, 'Times New Roman', serif">A</text>
         </>
       )
@@ -428,7 +428,7 @@ function DockIcon({ app, uid, now }: { app: string; uid: string; now: Date }) {
       body = (
         <>
           {tile("#fff")}
-          <text x="24" y="15" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#e0457b" fontFamily="system-ui, sans-serif">{month}</text>
+          <text x="24" y="15" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#0049db" fontFamily="system-ui, sans-serif">{month}</text>
           <text x="24" y="36" textAnchor="middle" fontSize="19" fontWeight="500" fill="#222" fontFamily="system-ui, sans-serif">{now.getDate()}</text>
         </>
       )
@@ -453,7 +453,7 @@ function DockIcon({ app, uid, now }: { app: string; uid: string; now: Date }) {
       body = (
         <>
           {tile("#fff")}
-          <text x="24" y="28" textAnchor="middle" fontSize="11" fontWeight="600" fill="#e0457b" fontFamily="system-ui, sans-serif">{now.getFullYear()}</text>
+          <text x="24" y="28" textAnchor="middle" fontSize="11" fontWeight="600" fill="#0049db" fontFamily="system-ui, sans-serif">{now.getFullYear()}</text>
         </>
       )
       break
@@ -479,7 +479,7 @@ function DockIcon({ app, uid, now }: { app: string; uid: string; now: Date }) {
       body = (
         <>
           {tile("#fff")}
-          <rect x="15" y="15" width="18" height="18" rx="3" fill="#c81d56" />
+          <rect x="15" y="15" width="18" height="18" rx="3" fill="#0018cf" />
         </>
       )
       break
@@ -495,10 +495,10 @@ function DockIcon({ app, uid, now }: { app: string; uid: string; now: Date }) {
 function ProjectArt({ project, className, square }: { project: Project; className?: string; square?: boolean }) {
   const h = hashString(project.name)
   const PAL = [
-    ["#fde4ec", "#f4b6cb", "#7d1d45"],
-    ["#2b2b2e", "#f4b6cb", "#fafafa"],
-    ["#fff6f9", "#e27fa3", "#3a3a3e"],
-    ["#f6ede6", "#d98fa8", "#5b1a36"],
+    ["#e4f3ff", "#8bccff", "#001ba8"],
+    ["#2b2b2e", "#8bccff", "#fafafa"],
+    ["#f5fbff", "#488bff", "#3a3a3e"],
+    ["#edf6ff", "#3385ff", "#001052"],
   ]
   const [bg, mid, ink] = PAL[h % PAL.length]
   const v = (h >>> 3) % 3
@@ -516,9 +516,9 @@ function ProjectArt({ project, className, square }: { project: Project; classNam
     <svg viewBox="0 0 160 100" className={"cdp-svg " + (className ?? "")} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="160" height="100" fill={bg} />
       <rect width="160" height="9" fill={ink} opacity=".08" />
-      <circle cx="6" cy="4.5" r="1.6" fill="#ff5f57" />
-      <circle cx="11" cy="4.5" r="1.6" fill="#febc2e" />
-      <circle cx="16" cy="4.5" r="1.6" fill="#28c840" />
+      <circle cx="6" cy="4.5" r="1.6" fill="#0018cf" />
+      <circle cx="11" cy="4.5" r="1.6" fill="#78bfff" />
+      <circle cx="16" cy="4.5" r="1.6" fill="#0a1224" />
       <rect x="40" y="2.5" width="80" height="4" rx="2" fill={ink} opacity=".12" />
       {v === 0 && (
         <>
@@ -651,7 +651,7 @@ function AboutView({ c }: { c: Ctx }) {
       {c.links.length > 0 && (
         <div className="cdp-chips">
           {c.links.map((l) => (
-            <a key={l.url} className="cdp-chip" href={l.url} target="_blank" rel="noreferrer">
+            <a key={l.url} className="cdp-chip" href={l.url} target="_blank" rel="noopener noreferrer">
               {l.label} ↗
             </a>
           ))}
@@ -724,7 +724,7 @@ function FinderView({ win, c, go, narrow }: { win: Win; c: Ctx; go: (loc: Loc, p
             </button>
             {c.folders.map((f, i) => (
               <button type="button" key={f.id} className={"cdp-side-i" + (loc.folder === f.id && !loc.tag ? " is-on" : "")} onClick={() => go({ folder: f.id, project: null, tag: null })}>
-                <i style={{ background: ["#e0457b", "#34c759", "#f2c94c", "#a855f7", "#f6a23c"][i % 5] }} />
+                <i style={{ background: ["#0049db", "#101828", "#75baff", "#002679", "#2466df"][i % 5] }} />
                 <span>{f.title}</span>
               </button>
             ))}
@@ -761,7 +761,7 @@ function FinderView({ win, c, go, narrow }: { win: Win; c: Ctx; go: (loc: Loc, p
                 )}
                 <div className="cdp-chips">
                   {project.url ? (
-                    <a className="cdp-chip is-solid" href={project.url} target="_blank" rel="noreferrer">
+                    <a className="cdp-chip is-solid" href={project.url} target="_blank" rel="noopener noreferrer">
                       visit site ↗
                     </a>
                   ) : (
@@ -886,7 +886,7 @@ function ContactView({ c }: { c: Ctx }) {
       {c.links.length > 0 && (
         <div className="cdp-chips cdp-pad">
           {c.links.map((l) => (
-            <a key={l.url} className="cdp-chip" href={l.url} target="_blank" rel="noreferrer">
+            <a key={l.url} className="cdp-chip" href={l.url} target="_blank" rel="noopener noreferrer">
               {l.label} ↗
             </a>
           ))}
@@ -1183,8 +1183,8 @@ export default function CoquetteDesktopPortfolio({
   skills = ["React", "Next.js", "TypeScript", "Tailwind", "Node.js", "Express", "Figma", "Motion", "PostgreSQL"],
   faq = DEFAULT_FAQ,
   song = { title: "ribbon waltz", artist: "music box · made in code" },
-  accent = "#f4b6cb",
-  deep = "#7d1d45",
+  accent = "#8bccff",
+  deep = "#001ba8",
   wallpaper: wallpaperIn = "plain",
   openOnLoad = null,
   intro = true,
@@ -1636,8 +1636,8 @@ export default function CoquetteDesktopPortfolio({
             <circle cx="3" cy="3" r=".95" fill="#fff" opacity=".85" />
           </pattern>
           <linearGradient id={uid + "-grad"} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ff5c9a" />
-            <stop offset="1" stopColor="#f9c6d8" />
+            <stop offset="0" stopColor="#0055ff" />
+            <stop offset="1" stopColor="#b6eaff" />
           </linearGradient>
         </defs>
       </svg>
@@ -1942,7 +1942,7 @@ const CDP_CSS = `
 .cdp-l{width:12px;height:12px;border-radius:50%;display:grid;place-items:center;color:rgba(0,0,0,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
 .cdp-l svg{width:7px;height:7px;opacity:0}
 .cdp-lights:hover .cdp-l svg,.cdp-l:focus-visible svg{opacity:1}
-.cdp-l.is-r{background:#ff5f57}.cdp-l.is-y{background:#febc2e}.cdp-l.is-g{background:#28c840}
+.cdp-l.is-r{background:#0018cf}.cdp-l.is-y{background:#78bfff}.cdp-l.is-g{background:#0a1224}
 .cdp-title{position:absolute;inset:0 70px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:color-mix(in oklab,var(--cdp-fg) 72%,transparent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
 .cdp-content{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .cdp-grip{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;touch-action:none;z-index:2}
@@ -2025,7 +2025,7 @@ const CDP_CSS = `
 .cdp-cal-d.is-off{color:var(--cdp-mute)}
 .cdp-cal-d.is-today{background:var(--cdp-deep);color:#fff;font-weight:700}
 .cdp-avail{display:flex;align-items:center;gap:8px;margin:0;font-size:12px}
-.cdp-avail i{width:8px;height:8px;border-radius:50%;background:#34c759;box-shadow:0 0 0 3px color-mix(in oklab,#34c759 25%,transparent);animation:cdp-pulse 1.8s ease-in-out infinite}
+.cdp-avail i{width:8px;height:8px;border-radius:50%;background:#101828;box-shadow:0 0 0 3px color-mix(in oklab,#101828 25%,transparent);animation:cdp-pulse 1.8s ease-in-out infinite}
 @keyframes cdp-pulse{50%{box-shadow:0 0 0 6px transparent}}
 .cdp-cal .cdp-chip{align-self:flex-start}
 
@@ -2049,7 +2049,7 @@ const CDP_CSS = `
 .cdp-tile .cdp-svg{width:100%;height:auto;aspect-ratio:16/10;border-radius:6px;box-shadow:0 0 0 1px var(--cdp-line);transition:transform .2s ease,box-shadow .2s ease}
 .cdp-tile:hover .cdp-svg{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 0 0 1px var(--cdp-line),0 12px 20px -10px rgba(0,0,0,.35)}
 
-.cdp-notes{padding:12px 18px;overflow:auto;background:color-mix(in oklab,#fff5c9 45%,var(--cdp-bg));flex:1}
+.cdp-notes{padding:12px 18px;overflow:auto;background:color-mix(in oklab,#eaf4ff 45%,var(--cdp-bg));flex:1}
 .cdp-notes p{margin:0;font-size:11px}
 .cdp-notes h3{margin:2px 0 8px;font-size:19px}
 .cdp-notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
