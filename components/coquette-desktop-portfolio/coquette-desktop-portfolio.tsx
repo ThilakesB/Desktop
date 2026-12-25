@@ -195,7 +195,7 @@ function monthGrid(year: number, month: number): (number | null)[][] {
 
 /** Narrow screens: icons sit in rows of three above the headline. */
 function compactSpot(i: number): { x: number; y: number } {
-  return { x: [18, 50, 82][i % 3], y: 11 + Math.floor(i / 3) * 18 }
+  return { x: [18, 50, 82][i % 3], y: 18 + Math.floor(i / 3) * 19 }
 }
 
 const STOP = new Set("the and are you your yours what how who why when where can does did for with that this have has was will would could should about any our out get".split(" "))
@@ -784,10 +784,10 @@ function FinderView({ win, c, go, narrow }: { win: Win; c: Ctx; go: (loc: Loc, p
                   className={"cdp-file" + (sel === p.folderId + p.id ? " is-sel" : "")}
                   onClick={(e) => {
                     setSel(p.folderId + p.id)
-                    if (e.detail === 0) open(p)
+                    if (e.detail <= 1) open(p)
                   }}
-                  onPointerUp={(e) => e.pointerType === "touch" && open(p)}
-                  onDoubleClick={() => open(p)}
+
+
                 >
                   <FolderIcon style="plain" uid={c.uid} size={46} />
                   <span>{p.name}</span>
@@ -809,9 +809,9 @@ function FinderView({ win, c, go, narrow }: { win: Win; c: Ctx; go: (loc: Loc, p
                   className={"cdp-row" + (sel === p.folderId + p.id ? " is-sel" : "")}
                   onClick={(e) => {
                     setSel(p.folderId + p.id)
-                    if (e.detail === 0) open(p)
+                    if (e.detail <= 1) open(p)
                   }}
-                  onDoubleClick={() => open(p)}
+
                 >
                   <span>
                     <FolderIcon style="plain" uid={c.uid} size={16} /> {p.name}
@@ -835,6 +835,7 @@ function ContactView({ c }: { c: Ctx }) {
   const [body, setBody] = React.useState("")
   const [sent, setSent] = React.useState(false)
   const [copied, setCopied] = React.useState(false)
+  if (!c.email) return <section className="connect"><strong>Let’s connect</strong><p>{c.availability}</p>{c.links.map(l => <a key={l.url} className="cdp-chip is-solid" href={l.url} target="_blank" rel="noopener noreferrer">Find me on {l.label} ↗</a>)}</section>
   const href = mailtoHref(c.email, subject || "Hello from your portfolio", body + (from ? "\n\n— " + from : ""))
   return (
     <div className="cdp-mail">
@@ -942,8 +943,8 @@ function CalendarView({ c }: { c: Ctx }) {
         <i />
         {c.availability}
       </p>
-      <a className="cdp-chip is-solid" href={mailtoHref(c.email, "Let's book a call", "")}>
-        book a call
+      <a className="cdp-chip is-solid" href={c.email ? mailtoHref(c.email, "Let's book a call", "") : c.links[0]?.url}>
+        {c.email ? "Book a call" : "View GitHub"}
       </a>
     </div>
   )
@@ -1644,7 +1645,16 @@ export default function CoquetteDesktopPortfolio({
 
       <div className="cdp-surface" onPointerDown={surfaceDown} />
 
-      <h1 className="cdp-hello">
+      <nav className="studio" aria-label="Desktop menu">
+        <button onClick={() => launch("about")}><b>✦　{name}</b></button>
+        <button className="wide" onClick={() => launch("finder")}>Projects</button>
+        <button className="wide" onClick={() => launch("contact")}>Contact</button>
+        <span className="spacer" />
+        <button onClick={() => setSpot(true)}>Search <kbd className="wide">Ctrl K</kbd></button>
+        <time>{today.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</time>
+      </nav>
+      <div className="cdp-hello">
+      <h1>
         <span className="cdp-eyebrow">{eyebrow}</span>
         <span className="cdp-headline">
           {headline}
@@ -1653,6 +1663,12 @@ export default function CoquetteDesktopPortfolio({
           </svg>
         </span>
       </h1>
+      <span className="specialty">Full-stack development &middot; Cybersecurity</span>
+      <div className="actions">
+        <button onClick={() => launch("finder")}>View projects <span>&rarr;</span></button>
+        <a href={links[0]?.url} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      </div>
 
       {icons.map((ic, i) => {
         const p = posOf(ic.id, i, ic.x, ic.y)
@@ -1680,6 +1696,7 @@ export default function CoquetteDesktopPortfolio({
         )
       })}
 
+      <small className="guide">{compact ? "Tap" : "Double-click"} a folder to explore</small>
       {band && (
         <div
           className="cdp-band"
@@ -2141,3 +2158,4 @@ const CDP_CSS = `
 .cdp-root *,.cdp-root *::before,.cdp-root *::after{animation-duration:.001ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
 }
 `
+
